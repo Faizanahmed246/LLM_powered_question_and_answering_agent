@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121019">
+  <meta name="description" content="Ask a question, explore an idea, or get unstuck with Aura, your AI answer studio.">
+  <title>Aura — AI Answers</title>
+  <link rel="icon" href="./aura-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script id="puter-sdk" async src="https://js.puter.com/v2/"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 1.5c.7 6 4.6 9.8 10.5 10.5-5.9.7-9.8 4.6-10.5 10.5C11.3 16.6 7.4 12.7 1.5 12 7.4 11.3 11.3 7.4 12 1.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 8.6 8.6 0 0 1-3.5-.7L4 20l1.3-4.1A7.2 7.2 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 11.5h7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M9 5v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2.6-2-5.4-2.6-8-1.7v13.5c2.6-.9 5.4-.3 8 1.7 2.6-2 5.4-2.6 8-1.7V4.3c-2.6-.9-5.4-.3-8 1.7Zm0 0v13.5"/></symbol>
+    <symbol id="i-write" viewBox="0 0 24 24"><path d="m14 6 4 4M5 19l4.4-.8 10-10a2.8 2.8 0 0 0-4-4l-10 10L5 19Z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M8 16c0-1.6-.6-2-1.5-3A5.8 5.8 0 1 1 17.5 13c-.9 1-1.5 1.4-1.5 3M9 18h6m-5 3h4m-2-19v1M4 5l1 1m14 0 1-1"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h7m5 0h4M4 17h4m5 0h7"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="10.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.2l7 3.8 3.8 7L21 3ZM21 3 10 14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5.5 5.6v5.2c0 4.4 2.3 7.5 6.5 9.9 4.2-2.4 6.5-5.5 6.5-9.9V5.6L12 3Z"/><path d="m9.5 12 1.6 1.6 3.4-3.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13.4 2.5-8 11h6l-.8 8 8-11.5h-6l.8-7.5Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M15 8V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3m3 0-.7 12h-8.6L7 7m3.5 4v4m3-4v4"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19 11a7 7 0 1 0-1.6 5.5M19 5v6h-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5.5 19c.8-3 3-4.5 6.5-4.5s5.7 1.5 6.5 4.5"/></symbol>
+  </svg>
+
+  <div class="workspace">
+    <button class="mobile-scrim" id="mobile-scrim" type="button" aria-label="Close sidebar" hidden></button>
+    <aside class="sidebar" id="sidebar" aria-label="Chat sidebar">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-mark"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+          <span>Aura<span class="brand-period">.</span></span>
+        </div>
+        <button class="icon-button mobile-only" id="close-sidebar" type="button" aria-label="Close sidebar"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+
+      <button class="new-chat" id="new-chat" type="button">
+        <svg class="icon"><use href="#i-plus"/></svg><span>New chat</span>
+      </button>
+
+      <section class="history" aria-labelledby="history-heading">
+        <div class="history-heading">
+          <h2 id="history-heading">Recent chats</h2>
+          <button class="icon-button search-toggle" id="search-toggle" type="button" aria-label="Search chats" title="Search chats" aria-expanded="false"><svg class="icon"><use href="#i-search"/></svg></button>
+        </div>
+        <label class="history-search" id="search-wrap" hidden>
+          <span class="visually-hidden">Search chats</span>
+          <input type="search" id="search-input" placeholder="Search chats…" autocomplete="off">
+        </label>
+        <div class="history-list" id="history-list"></div>
+      </section>
+
+      <div class="sidebar-footer">
+        <div class="privacy-card">
+          <span class="privacy-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <div><strong>Local history</strong><span>Saved in this browser</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <button class="icon-button mobile-only" id="open-sidebar" type="button" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false"><svg class="icon"><use href="#i-panel"/></svg></button>
+          <svg class="icon desktop-only"><use href="#i-message"/></svg>
+          <span>AI Chat</span>
+        </div>
+        <button class="connection-button" id="connection-button" type="button">
+          <span class="connection-dot" aria-hidden="true"></span><span id="connection-label">Connect AI</span><svg class="icon"><use href="#i-bolt"/></svg>
+        </button>
+      </header>
+
+      <div class="stage" id="stage">
+        <div class="content">
+          <section class="welcome" id="welcome" aria-labelledby="welcome-heading">
+            <div class="hero">
+              <div class="hero-art" aria-hidden="true">
+                <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span>
+                <span class="orbital-dot dot-one"></span><span class="orbital-dot dot-two"></span><span class="orbital-dot dot-three"></span>
+                <svg class="hero-spark sparkle-one"><use href="#i-sparkle"/></svg>
+                <svg class="hero-spark sparkle-two"><use href="#i-sparkle"/></svg>
+                <svg class="hero-spark sparkle-three"><use href="#i-sparkle"/></svg>
+                <div class="mascot-halo"></div>
+                <img class="mascot" src="./aura-mascot.webp" width="640" height="640" alt="" fetchpriority="high">
+              </div>
+              <div class="hero-copy">
+                <p class="eyebrow"><svg class="icon"><use href="#i-sparkle"/></svg> Your AI answer studio</p>
+                <h1 id="welcome-heading">Curiosity looks<br><span>good on you.</span></h1>
+                <p>Ask anything, from quick explanations<br class="hero-break"> to your next big idea.</p>
+              </div>
+            </div>
+
+            <div class="starters">
+              <h2>Find a starting point</h2>
+              <div class="starter-grid">
+                <button class="starter learn" type="button" data-prompt="Explain how black holes work like I’m learning about them for the first time.">
+                  <span class="starter-icon"><svg class="icon"><use href="#i-book"/></svg></span>
+                  <strong>Learn</strong><span class="starter-detail">Break down a topic</span>
+                </button>
+                <button class="starter write" type="button" data-prompt="Help me turn a rough idea into a clear, confident paragraph. Ask me what I want to say first.">
+                  <span class="starter-icon"><svg class="icon"><use href="#i-write"/></svg></span>
+                  <strong>Write</strong><span class="starter-detail">Find the right words</span>
+                </button>
+                <button class="starter create" type="button" data-prompt="Give me five creative ideas for a weekend project I can do with things I already have.">
+                  <span class="starter-icon"><svg class="icon"><use href="#i-bulb"/></svg></span>
+                  <strong>Brainstorm</strong><span class="starter-detail">Get fresh ideas</span>
+                </button>
+                <button class="starter code" type="button" data-prompt="Show me how to build a simple habit tracker with HTML, CSS, and JavaScript. Walk me through the code.">
+                  <span class="starter-icon"><svg class="icon"><use href="#i-code"/></svg></span>
+                  <strong>Code</strong><span class="starter-detail">Build or debug</span>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="conversation" id="conversation" aria-label="Conversation" hidden>
+            <h1 class="conversation-title" id="conversation-title"></h1>
+            <div class="messages" id="messages"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="composer-area">
+        <div class="composer-inner">
+          <form class="composer" id="composer">
+            <label class="visually-hidden" for="prompt">Ask Aura anything</label>
+            <textarea id="prompt" placeholder="Ask Aura anything…" rows="1" maxlength="12000" required></textarea>
+            <div class="composer-tools">
+              <label class="tone">
+                <svg class="icon"><use href="#i-sliders"/></svg><span class="visually-hidden">Answer style</span>
+                <select id="answer-style" aria-label="Answer style">
+                  <option value="balanced">Balanced</option><option value="quick">Quick answer</option><option value="deep">Deep dive</option>
+                </select>
+                <svg class="icon tone-chevron"><use href="#i-chevron"/></svg>
+              </label>
+              <div class="send-controls">
+                <span class="keyboard-hint" aria-hidden="true"><kbd>Enter</kbd> to send</span>
+                <button class="send" id="send" type="submit" aria-label="Send message" title="Send message" disabled><svg class="icon"><use href="#i-send"/></svg></button>
+              </div>
+            </div>
+          </form>
+          <p class="provider-credit">Powered by Puter AI <span aria-hidden="true">·</span> Free allowance available</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="visually-hidden" id="announcer" role="status"></div>
+
+  <dialog class="dialog" id="connection-dialog" aria-labelledby="connection-title">
+    <div class="dialog-header">
+      <span class="dialog-mark"><svg class="icon"><use href="#i-bolt"/></svg></span>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></form>
+    </div>
+    <h2 id="connection-title">Connect to Puter AI</h2>
+    <p id="connection-description">Sign in to use Puter’s free AI allowance. Your questions and relevant chat context are sent to Puter for answers.</p>
+    <p class="dialog-feedback" id="connection-feedback" role="status" hidden></p>
+    <div class="dialog-actions">
+      <a href="https://developer.puter.com/tutorials/add-ai-chatbot-to-your-website/" target="_blank" rel="noopener noreferrer">About Puter AI</a>
+      <button class="primary-button" id="connect-puter" type="button">Sign in to Puter</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete this chat?</h2>
+    <p>The conversation will be removed from this browser.</p>
+    <form class="dialog-actions" method="dialog">
+      <button class="secondary-button" type="submit" value="cancel">Cancel</button>
+      <button class="danger-button" type="submit" value="delete">Delete chat</button>
+    </form>
+  </dialog>
+</body>
+</html>
